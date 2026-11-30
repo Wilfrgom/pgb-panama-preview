@@ -469,7 +469,7 @@ def iata_page():
 
 def pgb_page():
     body = f"""
-<section class="page-banner page-banner--short" style="background-image:url('assets/1Mesa-de-trabajo-1montacargas.webp')"></section>
+<section class="page-banner page-banner--short" style="background-image:url('assets/curso-montacargas.jpg')"></section>
 <section class="section container narrow-head">
   {back_link("centro-de-entrenamiento.html", "Centro de Entrenamiento")}
   <p class="eyebrow reveal">Cursos PGB</p>
@@ -492,7 +492,7 @@ def pgb_page():
 
 def first_aid_page():
     body = f"""
-<section class="page-banner page-banner--short" style="background-image:url('assets/31182.opt.jpg')"></section>
+<section class="page-banner page-banner--short" style="background-image:url('assets/primeros-auxilios-rcp.jpg');background-position:center 18%"></section>
 <section class="section container narrow-head">
   {back_link("cursos-pgb.html", "Cursos PGB")}
   <p class="eyebrow reveal">Cursos PGB</p>
@@ -603,7 +603,7 @@ def services_page():
   </div>
   <div class="svc__list">
     <article class="svc-item">
-      <img class="reveal" src="assets/interior-large-distribution-warehouse-with-shelves-stacked-with-palettes-goods-ready-market-1024x683.jpg" alt="">
+      <img class="reveal" src="assets/manpower-bodega.jpg" alt="">
       <h2 class="reveal">Manpower.</h2>
       <p class="reveal">Ofrecemos soluciones logísticas integrales mediante la provisión de <strong>talento humano altamente capacitado</strong>, especializado en operaciones dentro de bodega, paletizaje y despaletizaje de carga, así como en la <strong>carga y descarga de aeronaves</strong>.</p>
       <p class="reveal"><strong><u>Nuestro personal cuenta con formación y certificaciones en:</u></strong></p>
@@ -614,7 +614,7 @@ def services_page():
       <a class="link-underline link-underline--sm reveal" href="{WA}" target="_blank" rel="noopener">Más información de manpower</a>
     </article>
     <article class="svc-item">
-      <img class="reveal" src="assets/1Mesa-de-trabajo-1montacargas.webp" alt="">
+      <img class="reveal" src="assets/curso-montacargas.jpg" alt="">
       <h2 class="reveal">Manejo de Montacarga.</h2>
       <p class="reveal">Ofrecemos un servicio de <strong>recepción de carga</strong> eficiente, seguro y organizado, asegurando un manejo ágil y controlado de las mercancías desde su arribo hasta su correcta clasificación, almacenamiento y distribución. Nuestro enfoque operativo garantiza trazabilidad, orden y cumplimiento de los estándares logísticos requeridos en cada proceso.</p>
     </article>
