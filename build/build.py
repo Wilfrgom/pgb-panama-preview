@@ -403,6 +403,13 @@ def course_card(c, *, shape, category, logo=None, logo_alt=None):
 </a>"""
 
 
+def pgb_category(slug):
+    """Subtitle under a PGB course card."""
+    if slug == "curso-brigada-de-emergencias":
+        return "Cursos PGB, Brigada de Emergencias · ACES / AIDER"
+    return "Cursos PGB, Primeros Auxilios · ACES / AIDER"
+
+
 def course_grid(cards, *, cols, label):
     n = len(cards)
     return f"""<section class="container shop">
@@ -472,7 +479,7 @@ def pgb_page():
 
 {course_grid(
     [course_card(BY_SLUG["curso-montacargas"], shape="wide", category="Cursos PGB, Montacargas · NSC", logo="Mesa-de-trabajo-3-8.png", logo_alt="NSC")]
-    + [course_card(BY_SLUG[k], shape="wide", category="Cursos PGB, Primeros Auxilios · ACES / AIDER", logo="002.png", logo_alt="AIDER") for k in FIRST_AID],
+    + [course_card(BY_SLUG[k], shape="wide", category=pgb_category(k), logo="002.png", logo_alt="AIDER") for k in FIRST_AID],
     cols=3, label="cursos PGB")}
 
 <section class="section container cta-line reveal">
@@ -500,7 +507,7 @@ def first_aid_page():
     <p class="reveal">Nuestro Centro de Entrenamiento ofrece programas especializados en soporte vital básico y gestión de emergencias, respaldados por ACES Y AIDER. A través de una formación inmersiva y práctica, capacitamos a organizaciones e individuos para identificar riesgos, intervenir eficazmente y salvar vidas, elevando los estándares de seguridad y salud ocupacional de su empresa.</p>
   </div>
 </section>
-<div class="shop-spacer"></div>{course_grid([course_card(BY_SLUG[k], shape="wide", category="Cursos PGB, Primeros Auxilios · ACES / AIDER", logo="002.png", logo_alt="AIDER") for k in FIRST_AID], cols=2, label="cursos de primeros auxilios")}
+<div class="shop-spacer"></div>{course_grid([course_card(BY_SLUG[k], shape="wide", category=pgb_category(k), logo="002.png", logo_alt="AIDER") for k in FIRST_AID], cols=2, label="cursos de primeros auxilios")}
 <section class="section container cta-line reveal">
   <p>Si estás interesado en otros cursos adicionales de primeros auxilios.</p>
   <a class="btn btn--navy" href="{WA}" target="_blank" rel="noopener">Más información</a>
