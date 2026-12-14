@@ -2,17 +2,6 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "redirects": [
     {
-      "source": "/:path*",
-      "has": [
-        {
-          "type": "host",
-          "value": "www.pgbpanama.com"
-        }
-      ],
-      "destination": "https://pgbpanama.com/:path*",
-      "permanent": true
-    },
-    {
       "source": "/",
       "has": [
         {

@@ -106,7 +106,7 @@ def socials():
     )
 
 
-SITE_URL = "https://pgbpanama.com"   # used for absolute Open Graph URLs
+SITE_URL = "https://www.pgbpanama.com"   # used for absolute Open Graph URLs
 # Preview deployments must not be indexed (they would compete with pgbpanama.com).
 # Set to False when this goes live on the real domain.
 PREVIEW = False
