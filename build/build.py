@@ -106,10 +106,11 @@ def socials():
     )
 
 
-SITE_URL = "https://www.pgbpanama.com"   # used for absolute Open Graph URLs
+SITE_URL = "https://pgbpanama.com"   # used for absolute Open Graph URLs
 # Preview deployments must not be indexed (they would compete with pgbpanama.com).
 # Set to False when this goes live on the real domain.
-PREVIEW = True
+PREVIEW = False
+CURRENT_PAGE = ""   # set per page in main(), used for canonical URLs
 
 
 def layout(title, body, active, solid=True, description="Servicio Logístico y Manejo de Carga", extra_head=""):
@@ -133,6 +134,8 @@ def layout(title, body, active, solid=True, description="Servicio Logístico y M
 <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <meta name="theme-color" content="#091836">
+<link rel="canonical" href="{SITE_URL}/{CURRENT_PAGE}">
+<meta property="og:url" content="{SITE_URL}/{CURRENT_PAGE}">
 {'<meta name="robots" content="noindex, nofollow">' if PREVIEW else ""}
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="PGB – Premium Ground Business">
@@ -687,21 +690,31 @@ def home_page():
 
 
 def main():
-    pages = {
-        "index.html": home_page(),
-        "nosotros.html": about_page(),
-        "instalaciones.html": facilities_page(),
-        "servicios.html": services_page(),
-        "centro-de-entrenamiento.html": training_hub_page(),
-        "cursos-iata.html": iata_page(),
-        "cursos-pgb.html": pgb_page(),
-        "primeros-auxilios.html": first_aid_page(),
-        "contacto.html": contact_page(),
+    global CURRENT_PAGE
+    builders = {
+        "index.html": home_page,
+        "nosotros.html": about_page,
+        "instalaciones.html": facilities_page,
+        "servicios.html": services_page,
+        "centro-de-entrenamiento.html": training_hub_page,
+        "cursos-iata.html": iata_page,
+        "cursos-pgb.html": pgb_page,
+        "primeros-auxilios.html": first_aid_page,
+        "contacto.html": contact_page,
     }
     for c in COURSES:
-        pages[f'{c["slug"]}.html'] = course_page(c)
+        builders[f'{c["slug"]}.html'] = (lambda c=c: course_page(c))
+    pages = {}
+    for name, build in builders.items():
+        CURRENT_PAGE = "" if name == "index.html" else name
+        pages[name] = build()
     for name, content in pages.items():
         (ROOT / name).write_text(content)
+    # sitemap.xml + robots.txt
+    urls = "".join(f"<url><loc>{SITE_URL}/{'' if n == 'index.html' else n}</loc></url>" for n in pages)
+    (ROOT / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>\n')
+    (ROOT / "robots.txt").write_text(
+        "User-agent: *\nDisallow: /\n" if PREVIEW else f"User-agent: *\nAllow: /\nSitemap: {SITE_URL}/sitemap.xml\n")
     print(f"Built {len(pages)} pages into {ROOT}")
 
 

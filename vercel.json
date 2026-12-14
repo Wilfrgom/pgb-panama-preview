@@ -1,0 +1,313 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.pgbpanama.com"
+        }
+      ],
+      "destination": "https://pgbpanama.com/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "18082"
+        }
+      ],
+      "destination": "/nosotros.html",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "25085"
+        }
+      ],
+      "destination": "/instalaciones.html",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "18476"
+        }
+      ],
+      "destination": "/servicios.html",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "18872"
+        }
+      ],
+      "destination": "/cursos-iata.html",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "25166"
+        }
+      ],
+      "destination": "/curso-montacargas.html",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "26589"
+        }
+      ],
+      "destination": "/primeros-auxilios.html",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "26615"
+        }
+      ],
+      "destination": "/curso-brigada-de-emergencias.html",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "26607"
+        }
+      ],
+      "destination": "/curso-primeros-auxilios-rcp-dea.html",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "24970"
+        }
+      ],
+      "destination": "/curso-cadena-de-suministro.html",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "25406"
+        }
+      ],
+      "destination": "/curso-respuesta-a-emergencias.html",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "25325"
+        }
+      ],
+      "destination": "/curso-seguridad-de-la-carga.html",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "25269"
+        }
+      ],
+      "destination": "/curso-seguridad-operacional-aviacion.html",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "25371"
+        }
+      ],
+      "destination": "/curso-gestion-de-calidad-qms.html",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "25300"
+        }
+      ],
+      "destination": "/curso-operaciones-en-tierra-ahm.html",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "25348"
+        }
+      ],
+      "destination": "/curso-introduccion-a-la-carga.html",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "25263"
+        }
+      ],
+      "destination": "/curso-seguridad-basica-lado-aire.html",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "25400"
+        }
+      ],
+      "destination": "/curso-atencion-al-pasajero.html",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "25394"
+        }
+      ],
+      "destination": "/curso-servicios-de-rampa-igom.html",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "25385"
+        }
+      ],
+      "destination": "/curso-sms-operaciones-en-tierra.html",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "18960"
+        }
+      ],
+      "destination": "/contacto.html",
+      "permanent": true
+    },
+    {
+      "source": "/contacts",
+      "destination": "/contacto.html",
+      "permanent": true
+    },
+    {
+      "source": "/contacts/",
+      "destination": "/contacto.html",
+      "permanent": true
+    },
+    {
+      "source": "/shop",
+      "destination": "/cursos-iata.html",
+      "permanent": true
+    },
+    {
+      "source": "/shop/",
+      "destination": "/cursos-iata.html",
+      "permanent": true
+    }
+  ],
+  "headers": [
+    {
+      "source": "/assets/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=2592000, stale-while-revalidate=86400"
+        }
+      ]
+    },
+    {
+      "source": "/(styles\\.css|main\\.js)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=3600, must-revalidate"
+        }
+      ]
+    },
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "SAMEORIGIN"
+        }
+      ]
+    }
+  ]
+}

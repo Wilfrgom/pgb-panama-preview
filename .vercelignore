@@ -1,0 +1,5 @@
+build/
+assets-originals/
+dns-backup-*.txt
+.nojekyll
+.env*

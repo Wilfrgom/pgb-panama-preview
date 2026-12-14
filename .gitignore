@@ -1,3 +1,6 @@
 assets-originals/
 .DS_Store
 __pycache__/
+dns-backup-*.txt
+.vercel
+.env*
