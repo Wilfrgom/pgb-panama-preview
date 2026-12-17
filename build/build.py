@@ -12,6 +12,10 @@ from pathlib import Path
 
 BUILD = Path(__file__).resolve().parent
 ROOT = BUILD.parent
+import hashlib
+# Content hash in the CSS/JS URLs: a changed file gets a new URL, so browsers never
+# pair new HTML with a stale cached stylesheet or script.
+ASSET_V = {n: hashlib.sha1((ROOT / n).read_bytes()).hexdigest()[:10] for n in ("styles.css", "main.js")}
 WA = "https://wa.link/46inih"
 COURSES = json.loads((BUILD / "courses.json").read_text())
 BY_SLUG = {c["slug"]: c for c in COURSES}
@@ -136,7 +140,7 @@ def layout(title, body, active, solid=True, description="Servicio Logístico y M
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://use.typekit.net/krv6wwr.css">
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="styles.css?v={ASSET_V["styles.css"]}">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
@@ -228,7 +232,7 @@ def layout(title, body, active, solid=True, description="Servicio Logístico y M
   {ICONS["wa"].replace("<svg", '<svg width="26" height="26" style="color:#fff"')}
 </a>
 
-<script src="main.js"></script>
+<script src="main.js?v={ASSET_V["main.js"]}"></script>
 </body>
 </html>
 """
