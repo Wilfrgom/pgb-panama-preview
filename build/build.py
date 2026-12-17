@@ -502,7 +502,7 @@ def pgb_page():
 
 def first_aid_page():
     body = f"""
-<section class="page-banner page-banner--short" style="background-image:url('assets/primeros-auxilios-rcp-v2.jpg');background-position:center 18%"></section>
+<section class="page-banner page-banner--short" style="background-image:url('assets/primeros-auxilios-rcp-v3.jpg');background-position:center 45%"></section>
 <section class="section container narrow-head">
   {back_link("cursos-pgb.html", "Cursos PGB")}
   <p class="eyebrow reveal">Cursos PGB</p>
