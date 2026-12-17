@@ -561,3 +561,6 @@ html:not(.js) .video-scroll__frame{clip-path:none}
 .form-note:empty{display:none}
 .form-note.is-error{color:#b42318}
 .contact__form [aria-invalid="true"]{border-color:#b42318;background:#fff6f5}
+
+/* Nosotros: the team photo is 3:2, keep everyone (heads to shoes) in frame */
+.about-intro__a--team{aspect-ratio:3/2;object-position:center 55%}

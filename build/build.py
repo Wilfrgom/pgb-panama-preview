@@ -532,7 +532,7 @@ def about_page():
   <div class="about-intro__left">
     <p class="eyebrow reveal">Nosotros</p>
     <h1 class="reveal">Líderes en Soluciones Logísticas, Manpower y Manejo de Carga en Panamá</h1>
-    <img class="about-intro__a reveal" src="assets/seg.ocupaccional-scaled.webp" alt="">
+    <img class="about-intro__a about-intro__a--team reveal" src="assets/equipo-pgb.jpg" alt="Equipo de PGB – Premium Ground Business en sus oficinas">
   </div>
   <div class="about-intro__right">
     <img class="about-intro__b reveal" src="assets/MAXH0449-1.opt.jpg" alt="">
