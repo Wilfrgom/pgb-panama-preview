@@ -80,6 +80,10 @@ if (hero) {
     setTimeout(() => {
       if (prev) prev.classList.remove('is-leaving');
       titles[next].classList.add('is-active');
+      titles.forEach((t, k) => {
+        t.setAttribute('aria-hidden', String(k !== next));
+        t.querySelectorAll('a').forEach(a => { a.tabIndex = k === next ? 0 : -1; });
+      });
     }, prev ? TITLE_MS : 0);
   };
 
